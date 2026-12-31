@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💌 An envelope for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --sun-top: #f6a373;
+      --sun-mid: #f7c97e;
+      --sun-low: #8f6ea8;
+      --paper: #fffdf9;
+      --paper-back: #fcf7ee;
+      --envelope: #ffe4cf;
+      --envelope-dark: #f2be9d;
+      --ink: #3a2a2d;
+      --muted: #7a6266;
+      --rose: #e06d85;
+      --gold: #d99b38;
+      --line: #ead8cf;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: "Noto Sans Thai", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 232, 163, 0.72), transparent 36%),
+        radial-gradient(circle at 18% 68%, rgba(246, 134, 110, 0.45), transparent 48%),
+        radial-gradient(circle at 84% 72%, rgba(143, 110, 168, 0.48), transparent 52%),
+        linear-gradient(170deg, var(--sun-top) 0%, var(--sun-mid) 46%, var(--sun-low) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ชั้นแสงแดดยามเย็น & ละอองล่องลอยฟีล See You Again */
+    .drift-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .sun-glow {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(90vw, 560px);
+      height: min(90vw, 560px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 248, 220, 0.55) 0%, rgba(255, 198, 112, 0.16) 55%, transparent 72%);
+      filter: blur(8px);
+      animation: sunPulse 7s ease-in-out infinite;
+    }
+
+    @keyframes sunPulse {
+      0%, 100% { transform: translateX(-50%) scale(0.96); opacity: 0.82; }
+      50% { transform: translateX(-50%) scale(1.06); opacity: 1; }
+    }
+
+    .pollen {
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 249, 227, 0.88);
+      box-shadow: 0 0 10px rgba(255, 224, 140, 0.65);
+      animation: breezeDrift var(--dur, 14s) ease-in-out infinite;
+    }
+
+    @keyframes breezeDrift {
+      0% {
+        transform: translate3d(-6vw, 18vh, 0) scale(0.75);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      50% {
+        transform: translate3d(var(--dx, 45px), -28vh, 0) scale(1.1);
+        opacity: 0.95;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translate3d(calc(var(--dx, 45px) * 1.4), -95vh, 0) scale(0.8);
+        opacity: 0;
+      }
+    }
+
+    /* ดอกลิลลี่โผล่ขอบจอ */
+    .lily-border {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .lily {
+      position: absolute;
+      width: clamp(92px, 16vw, 168px);
+      filter: drop-shadow(0 12px 24px rgba(74, 38, 52, 0.18));
+      transform-origin: center;
+    }
+
+    .lily--tl {
+      top: -18px;
+      left: -18px;
+      animation: lilyPopTL 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .lily--tr {
+      top: -18px;
+      right: -18px;
+      animation: lilyPopTR 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .lily--bl {
+      bottom: -24px;
+      left: -16px;
+      animation: lilyPopBL 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    }
+
+    .lily--br {
+      bottom: -24px;
+      right: -16px;
+      animation: lilyPopBR 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+    }
+
+    .lily-sway {
+      transform-box: fill-box;
+      transform-origin: 50% 85%;
+      animation: lilySway 5.5s ease-in-out infinite;
+    }
+
+    @keyframes lilyPopTL {
+      from { opacity: 0; transform: translate(-36px, -36px) scale(0.75); }
+      to { opacity: 0.94; transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes lilyPopTR {
+      from { opacity: 0; transform: translate(36px, -36px) scale(0.75); }
+      to { opacity: 0.94; transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes lilyPopBL {
+      from { opacity: 0; transform: translate(-36px, 42px) scale(0.75); }
+      to { opacity: 0.96; transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes lilyPopBR {
+      from { opacity: 0; transform: translate(36px, 42px) scale(0.75); }
+      to { opacity: 0.96; transform: translate(0, 0) scale(1); }
+    }
+
+    @keyframes lilySway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      width: min(94vw, 760px);
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+    }
+
+    .hint {
+      margin: 0;
+      font-size: 14px;
+      color: #fffdf7;
+      text-shadow: 0 2px 12px rgba(78, 39, 56, 0.35);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    /* ================= ซองจดหมายลอยตามลมยามเย็น ================= */
+    .envelope-stage {
+      width: min(92vw, 440px);
+      padding-top: 24px;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+      animation: goldenFloat 5.6s ease-in-out infinite;
+    }
+
+    .envelope-stage.is-hidden {
+      display: none;
+    }
+
+    @keyframes goldenFloat {
+      0% {
+        transform: translate3d(-10px, 26px, 0) scale(0.82) rotate(-2.5deg);
+        opacity: 0.65;
+      }
+      30% {
+        transform: translate3d(8px, -10px, 0) scale(0.99) rotate(2deg);
+        opacity: 1;
+      }
+      60% {
+        transform: translate3d(12px, -18px, 0) scale(1.03) rotate(-1.5deg);
+        opacity: 1;
+      }
+      85% {
+        transform: translate3d(-4px, 4px, 0) scale(0.94) rotate(1deg);
+        opacity: 0.92;
+      }
+      100% {
+        transform: translate3d(-10px, 26px, 0) scale(0.82) rotate(-2.5deg);
+        opacity: 0.65;
+      }
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      background: linear-gradient(180deg, var(--envelope), var(--envelope-dark));
+      border-radius: 18px;
+      box-shadow:
+        0 24px 55px rgba(75, 36, 54, 0.28),
+        0 0 48px rgba(255, 224, 148, 0.45);
+      cursor: pointer;
+      overflow: visible;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope:hover {
+      transform: scale(1.03);
+    }
+
+    /* ฝาซองด้านบน */
+    .envelope-flap {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 58%;
+      background: linear-gradient(180deg, #fff1e5, #f6ccb0);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+
+    .envelope.opening .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* ตัวซองด้านหน้า */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, transparent 49.5%, rgba(255, 255, 255, 0.48) 50%) left bottom / 52% 62% no-repeat,
+        linear-gradient(225deg, transparent 49.5%, rgba(255, 255, 255, 0.48) 50%) right bottom / 52% 62% no-repeat,
+        linear-gradient(180deg, #ffd9c2, #efb591);
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 20px;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ff9d76, #d45d79);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 8px 18px rgba(125, 42, 58, 0.34);
+      z-index: 5;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .envelope.opening .wax-seal {
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+    }
+
+    .envelope-label {
+      font-family: "Mali", cursive;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(255, 253, 249, 0.92);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* อิโมจิลอยพุ่งออกจากซองจดหมาย */
+    .burst-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 25;
+    }
+
+    .burst-emoji {
+      position: absolute;
+      font-size: var(--size, 26px);
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+      filter: drop-shadow(0 6px 14px rgba(74, 38, 52, 0.22));
+      animation: emojiBurst 1.45s cubic-bezier(0.18, 0.89, 0.32, 1) forwards;
+    }
+
+    @keyframes emojiBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.45) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--tx, 0px) * 0.25), calc(-50% - 34px)) scale(1.15) rotate(calc(var(--rot, 15deg) * 0.4));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% - var(--ty, 165px))) scale(0.88) rotate(var(--rot, 20deg));
+      }
+    }
+
+    /* ================= การ์ดที่เปิดออกมา ================= */
+    .card-stage {
+      width: 100%;
+      display: none;
+      gap: 18px;
+      justify-items: center;
+      opacity: 0;
+      transform: translateY(28px) scale(0.96);
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-stage.is-visible {
+      display: grid;
+    }
+
+    .card-stage.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .scene {
+      width: 100%;
+      perspective: 1400px;
+    }
+
+    .card-float {
+      width: 100%;
+      animation: cardGentleFloat 6.2s ease-in-out infinite;
+    }
+
+    .card-float:hover,
+    .card-float:has(.postcard.is-flipped) {
+      animation-play-state: paused;
+    }
+
+    @keyframes cardGentleFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(-0.6deg);
+      }
+      50% {
+        transform: translate3d(0, -8px, 0) rotate(0.6deg);
+      }
+    }
+
+    .postcard {
+      position: relative;
+      width: 100%;
+      min-height: 430px;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .postcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--paper);
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(74, 38, 52, 0.25);
+      padding: 26px;
+      display: grid;
+    }
+
+    .front {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .photo-frame {
+      background: #ffffff;
+      padding: 12px 12px 24px;
+      border-radius: 14px;
+      border: 1px solid #efe3dc;
+      box-shadow: 0 10px 24px rgba(58, 42, 45, 0.08);
+      transform: rotate(-1.5deg);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .photo-frame:hover {
+      transform: rotate(-0.5deg) scale(1.015);
+      box-shadow: 0 14px 30px rgba(58, 42, 45, 0.14);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      transition: opacity 0.25s ease;
+    }
+
+    .photo-frame img.is-switching {
+      opacity: 0.25;
+    }
+
+    .photo-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: "Mali", cursive;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .photo-subhint {
+      margin-top: 4px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--rose);
+    }
+
+    .front-note {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 8px;
+    }
+
+    .stamp {
+      align-self: flex-end;
+      padding: 8px 12px;
+      border: 2px dashed var(--rose);
+      border-radius: 10px;
+      color: var(--rose);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      transform: rotate(4deg);
+      background: rgba(224, 109, 133, 0.06);
+    }
+
+    .front-note h1 {
+      margin: 12px 0 8px;
+      font-family: "Mali", cursive;
+      font-size: clamp(24px, 3.8vw, 32px);
+      line-height: 1.25;
+    }
+
+    .front-note p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .postmark {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+      border-top: 1px dashed var(--line);
+      padding-top: 12px;
+    }
+
+    .back {
+      background: var(--paper-back);
+      transform: rotateY(180deg);
+      grid-template-columns: 1.25fr 1px 0.75fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .divider-v {
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--line) 0,
+        var(--line) 8px,
+        transparent 8px,
+        transparent 16px
+      );
+    }
+
+    .letter {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .letter-label {
+      font-size: 12px;
+      color: var(--rose);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .letter-text {
+      margin: 0 0 18px;
+      font-family: "Mali", cursive;
+      font-size: clamp(17px, 2.5vw, 20px);
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .sign {
+      font-family: "Mali", cursive;
+      font-weight: 700;
+      color: var(--rose);
+    }
+
+    .address-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .back-photo-frame {
+      margin: 14px 0 6px;
+      padding: 6px 6px 12px;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #efe3dc;
+      box-shadow: 0 6px 16px rgba(58, 42, 45, 0.08);
+      transform: rotate(2deg);
+    }
+
+    .back-photo-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .lines {
+      margin-top: 12px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .line-item {
+      border-bottom: 1.5px solid var(--line);
+      padding-bottom: 6px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(224, 109, 133, 0.32);
+    }
+
+    .btn-soft {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .music-toggle {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 24px rgba(74, 38, 52, 0.25);
+      cursor: pointer;
+    }
+
+    @media (max-width: 680px) {
+      .lily {
+        width: clamp(72px, 21vw, 112px);
+      }
+      .postcard {
+        min-height: 700px;
+      }
+      .front,
+      .back {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .divider-v {
+        height: 1px;
+        width: 100%;
+        background: repeating-linear-gradient(
+          to right,
+          var(--line) 0,
+          var(--line) 8px,
+          transparent 8px,
+          transparent 16px
+        );
+      }
+      .stamp {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="drift-layer" id="driftLayer" aria-hidden="true">
+    <div class="sun-glow"></div>
+  </div>
+
+  <!-- ดอกลิลลี่โผล่ตรงขอบจอ -->
+  <div class="lily-border" aria-hidden="true">
+    <svg class="lily lily--tl" viewBox="0 0 140 140" fill="none">
+      <g class="lily-sway">
+        <path d="M18 128 C36 92, 62 66, 94 46" stroke="#8aa37c" stroke-width="5" stroke-linecap="round"/>
+        <path d="M62 18 C74 44, 76 66, 68 82 C54 70, 52 46, 62 18Z" fill="#fff7f5" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M122 44 C94 56, 74 68, 66 82 C84 88, 106 76, 122 44Z" fill="#ffeef1" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M24 62 C48 64, 62 72, 68 82 C54 94, 34 90, 24 62Z" fill="#fffaf7" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M98 116 C82 98, 72 88, 68 82 C86 80, 102 92, 98 116Z" fill="#ffe9ee" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M68 82 L88 64 M68 82 L94 74 M68 82 L76 58" stroke="#d99b38" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="88" cy="64" r="3" fill="#d99b38"/>
+        <circle cx="94" cy="74" r="3" fill="#d99b38"/>
+        <circle cx="76" cy="58" r="3" fill="#d99b38"/>
+      </g>
+    </svg>
+
+    <svg class="lily lily--tr" viewBox="0 0 140 140" fill="none">
+      <g class="lily-sway">
+        <path d="M122 128 C104 92, 78 66, 46 46" stroke="#8aa37c" stroke-width="5" stroke-linecap="round"/>
+        <path d="M78 18 C66 44, 64 66, 72 82 C86 70, 88 46, 78 18Z" fill="#fff7f5" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M18 44 C46 56, 66 68, 74 82 C56 88, 34 76, 18 44Z" fill="#ffeef1" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M116 62 C92 64, 78 72, 72 82 C86 94, 106 90, 116 62Z" fill="#fffaf7" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M42 116 C58 98, 68 88, 72 82 C54 80, 38 92, 42 116Z" fill="#ffe9ee" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M72 82 L52 64 M72 82 L46 74 M72 82 L64 58" stroke="#d99b38" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="52" cy="64" r="3" fill="#d99b38"/>
+        <circle cx="46" cy="74" r="3" fill="#d99b38"/>
+        <circle cx="64" cy="58" r="3" fill="#d99b38"/>
+      </g>
+    </svg>
+
+    <svg class="lily lily--bl" viewBox="0 0 140 140" fill="none">
+      <g class="lily-sway">
+        <path d="M16 132 C38 96, 56 72, 66 56" stroke="#8aa37c" stroke-width="5" stroke-linecap="round"/>
+        <path d="M66 14 C82 36, 82 54, 68 68 C54 54, 54 36, 66 14Z" fill="#fff7f5" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M118 52 C94 60, 78 66, 68 68 C82 80, 104 76, 118 52Z" fill="#ffeef1" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M22 54 C42 62, 56 66, 68 68 C54 80, 34 78, 22 54Z" fill="#fffaf7" stroke="#e9c8cf" stroke-width="1.5"/>
+        <circle cx="68" cy="68" r="4" fill="#d99b38"/>
+      </g>
+    </svg>
+
+    <svg class="lily lily--br" viewBox="0 0 140 140" fill="none">
+      <g class="lily-sway">
+        <path d="M124 132 C102 96, 84 72, 74 56" stroke="#8aa37c" stroke-width="5" stroke-linecap="round"/>
+        <path d="M74 14 C58 36, 58 54, 72 68 C86 54, 86 36, 74 14Z" fill="#fff7f5" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M22 52 C46 60, 62 66, 72 68 C58 80, 36 76, 22 52Z" fill="#ffeef1" stroke="#e9c8cf" stroke-width="1.5"/>
+        <path d="M118 54 C98 62, 84 66, 72 68 C86 80, 106 78, 118 54Z" fill="#fffaf7" stroke="#e9c8cf" stroke-width="1.5"/>
+        <circle cx="72" cy="68" r="4" fill="#d99b38"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <!-- หน้าซองจดหมายก่อนเปิด -->
+    <div class="envelope-stage" id="envelopeStage">
+      <p class="hint" style="margin-bottom: 12px;">มีจดหมายส่งถึงเธออ่ะ เปิดอ่านเลย &gt;w&lt;</p>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="เปิดซองจดหมาย">
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">💌</div>
+        <div class="envelope-pocket">
+          <div class="envelope-label">Press to open</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- หน้าการ์ดโปสการ์ดหลังเปิดซอง -->
+    <div class="card-stage" id="cardStage">
+      <p class="hint">𝘛𝘰 𝘰𝘶𝘳 𝘣𝘦𝘨𝘪𝘯𝘯𝘪𝘯𝘨 𝘢𝘯𝘥 𝘵𝘩𝘦 𝘸𝘰𝘯𝘥𝘦𝘳𝘧𝘶𝘭 𝘺𝘦𝘢𝘳 𝘵𝘩𝘢𝘵 𝘭𝘪𝘦𝘴 𝘢𝘩𝘦𝘢𝘥</p>
+
+      <div class="scene">
+        <div class="card-float">
+          <article class="postcard" id="postcard" aria-label="โปสการ์ดปีใหม่">
+            <!-- ด้านหน้า -->
+            <section class="face front">
+              <div class="photo-frame" id="photoFrame" title="คลิกเพื่อเปลี่ยนรูป">
+                <img
+                  id="cardPhoto"
+                  src="LINE_ALBUM_U%20n%20ME%20%F0%9F%8E%80_261231_1.jpg"
+                  alt="ภาพความทรงจำของเรา"
+                />
+                <div class="photo-caption" id="photoCaption">Our Favorite Memory • 1/6</div>
+                <div class="photo-subhint">คลิกที่รูปเพื่อเปลี่ยนรูป</div>
+              </div>
+
+              <div class="front-note">
+                <div class="stamp">🌷 I love you &gt;⩊&lt;</div>
+                <div>
+                  <h1>ถึงคนพิเศษ❤︎</h1>
+                  <p>ขอบคุณที่อยู่เคียงข้างกันมาตลอดทั้งปีน่าคับอ้วน ขอให้ปีใหม่เต็มไปด้วยรอยยิ้มของเธอน่ะคับ</p>
+                </div>
+                <div class="postmark">POSTMARK • 31 DEC 2569</div>
+              </div>
+            </section>
+
+            <!-- ด้านหลัง -->
+            <section class="face back">
+              <div class="letter">
+                <div class="letter-label">NOTE FOR YOU</div>
+                <p class="letter-text" id="letterText">
+                  ขอบคุณเบ้บน่าสำหรับทุกวันที่ทำให้โลกนี้เป็นสีชมพูขึ้นนะ ไม่ว่าเดือนที่ผ่านมาจะเหนื่อยกันแค่ไหน แค่มีเธออยู่ด้วยก็พอแล้ว ปีใหม่นี้ขอให้ใจฟูทุกวันเลยน่ะอ้วน
+                </p>
+                <div class="sign" id="signatureText">ℒ𝓸𝓿𝒆 𝔂𝓸𝓾 . ♥</div>
+              </div>
+
+              <div class="divider-v"></div>
+
+              <div class="address-side">
+                <div class="stamp">HAPPY NEW YEAR</div>
+                <div class="back-photo-frame">
+                  <img
+                    src="LINE_ALBUM_U%20n%20ME%20%F0%9F%8E%80_261231_6.jpg"
+                    alt="ภาพความทรงจำด้านหลังการ์ด"
+                  />
+                </div>
+                <div class="lines">
+                  <div class="line-item" id="toLine">ถึง: PP🐰݁ ˖Ი𐑼⋆</div>
+                  <div class="line-item" id="fromLine">จาก: Bebe՞🐶՞𐦯</div>
+                </div>
+              </div>
+            </section>
+          </article>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-primary" id="flipBtn" type="button">พลิกโปสการ์ด</button>
+        <button class="btn-soft" id="nextLetterBtn" type="button">เปลี่ยนข้อความ</button>
+        <button class="btn-soft" id="closeEnvelopeBtn" type="button">เก็บใส่ซอง</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+  <audio id="bgmAudio" src="bgm.mp4" loop preload="auto"></audio>
+  <button class="music-toggle" id="musicBtn" type="button" aria-label="เปิดหรือปิดเพลง">
+    🔇 เปิดเพลง
+  </button>
+
+  <script>
+    // ละอองแสงแดดยามเย็น / เกสรดอกไม้ลอยตามลม
+    const driftLayer = document.getElementById("driftLayer");
+    for (let i = 0; i < 34; i += 1) {
+      const dot = document.createElement("span");
+      dot.className = "pollen";
+      const size = 3 + Math.random() * 6;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.top = `${Math.random() * 100}%`;
+      dot.style.setProperty("--dur", `${11 + Math.random() * 12}s`);
+      dot.style.setProperty("--dx", `${24 + Math.random() * 65}px`);
+      dot.style.animationDelay = `${-Math.random() * 14}s`;
+      driftLayer.appendChild(dot);
+    }
+
+    const photos = [
+      {
+        src: encodeURI("LINE_ALBUM_U n ME 🎀_261231_1.jpg"),
+        caption: "Our favorite New Year memories"
+      },
+      {
+        src: encodeURI("LINE_ALBUM_U n ME 🎀_261231_2.jpg"),
+        caption: "Golden moment"
+      },
+      {
+        src: encodeURI("LINE_ALBUM_U n ME 🎀_261231_3.jpg"),
+        caption: "Together Every Day"
+      },
+      {
+        src: encodeURI("LINE_ALBUM_U n ME 🎀_261231_4.jpg"),
+        caption: "Sweet Moments"
+      },
+      {
+        src: encodeURI("LINE_ALBUM_U n ME 🎀_261231_5.jpg"),
+        caption: "An Evening Smile"
+      },
+      {
+        src: encodeURI("LINE_ALBUM_U n ME 🎀_261231_6.jpg"),
+        caption: "Into 2570 Together"
+      }
+    ];
+
+    const letters = [
+      "ขอบคุณเบ้บน่าสำหรับทุกวันที่ทำให้โลกนี้เป็นสีชมพูขึ้นนะ ไม่ว่าเดือนที่ผ่านมาจะเหนื่อยกันแค่ไหน แค่มีเธออยู่ด้วยก็พอแล้ว ปีใหม่นี้ขอให้ใจฟูทุกวันเลยน่ะอ้วน",
+      "ดีใจมากที่เดือนนี้ยังมีเธออยู่ในทุกช่วงโมเมนต์สำคัญของเค้า ขอให้ปีใหม่เป็นปีที่ใจดีกับเธอ ราบรื่นในทุกเรื่อง และยิ้มกว้างได้บ่อย ๆนะชอบๆ💟",
+      "ฉันดีใจมากๆเลยน่ะ รู้ตัวไหมตั้งแต่มีเธอ เข้ามาเนี่ย เลิกทำตัวน่ารักน่ารักได้ป่ะ เริ่มจะหุบยิ้มไม่ได้แล้วเนี่ย 🤗",
+      "ปิดท้ายปีเก่าด้วยคำว่าขอบคุณน่ะเบ้บที่อยู่ด้วยกันมาจนสิ้นปี และสวัดดีเปิดรับปีใหม่ด้วยความน่ารักของเธอ ขอให้เราได้เก็บภาพความทรงจำดีๆ รวมกับเธอด้วยกันต่อไปอีกหลายปีเลย"
+    ];
+
+    const envelopeStage = document.getElementById("envelopeStage");
+    const envelope = document.getElementById("envelope");
+    const cardStage = document.getElementById("cardStage");
+    const closeEnvelopeBtn = document.getElementById("closeEnvelopeBtn");
+    const burstLayer = document.getElementById("burstLayer");
+
+    const postcard = document.getElementById("postcard");
+    const photoFrame = document.getElementById("photoFrame");
+    const cardPhoto = document.getElementById("cardPhoto");
+    const photoCaption = document.getElementById("photoCaption");
+    const flipBtn = document.getElementById("flipBtn");
+    const nextLetterBtn = document.getElementById("nextLetterBtn");
+    const letterText = document.getElementById("letterText");
+
+    const bgmAudio = document.getElementById("bgmAudio");
+    const musicBtn = document.getElementById("musicBtn");
+
+    const envelopeEmojis = ["💌", "🌷", "✨", "💖", "🐰", "🌼", "🫶"];
+
+    let photoIndex = 0;
+    let letterIndex = 0;
+    let isOpening = false;
+    let isMusicPlaying = false;
+    let userMuted = false;
+
+    function syncMusicButton() {
+      musicBtn.textContent = isMusicPlaying ? "🔇 ปิดเสียง" : "🎵 เปิดเสียง";
+    }
+
+    async function playBgm() {
+      if (userMuted) return;
+      try {
+        bgmAudio.volume = 0.45;
+        await bgmAudio.play();
+        isMusicPlaying = true;
+      } catch (err) {
+        isMusicPlaying = false;
+      }
+      syncMusicButton();
+    }
+
+    // พยายามเล่นทันทีที่โหลด และสำรองด้วยการกด/แตะครั้งแรกบนหน้าเว็บ
+    window.addEventListener("DOMContentLoaded", () => {
+      playBgm();
+    });
+
+    function unlockAudioOnce() {
+      if (!isMusicPlaying && !userMuted) {
+        playBgm();
+      }
+    }
+    document.addEventListener("pointerdown", unlockAudioOnce, { once: true });
+    document.addEventListener("keydown", unlockAudioOnce, { once: true });
+
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isMusicPlaying) {
+        bgmAudio.pause();
+        isMusicPlaying = false;
+        userMuted = true;
+        syncMusicButton();
+      } else {
+        userMuted = false;
+        playBgm();
+      }
+    });
+
+    function spawnEnvelopeEmojis() {
+      if (!burstLayer || !envelope) return;
+      const rect = envelope.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height * 0.38;
+      const count = 16;
+
+      for (let i = 0; i < count; i += 1) {
+        const el = document.createElement("span");
+        el.className = "burst-emoji";
+        el.textContent = envelopeEmojis[i % envelopeEmojis.length];
+
+        const spreadX = (Math.random() - 0.5) * 260;
+        const riseY = 120 + Math.random() * 140;
+        const rot = (Math.random() - 0.5) * 65;
+        const size = 20 + Math.random() * 14;
+
+        el.style.left = `${centerX + (Math.random() - 0.5) * 90}px`;
+        el.style.top = `${centerY + (Math.random() - 0.5) * 24}px`;
+        el.style.setProperty("--tx", `${spreadX.toFixed(0)}px`);
+        el.style.setProperty("--ty", `${riseY.toFixed(0)}px`);
+        el.style.setProperty("--rot", `${rot.toFixed(0)}deg`);
+        el.style.setProperty("--size", `${size.toFixed(0)}px`);
+        el.style.animationDelay = `${(i * 0.045).toFixed(2)}s`;
+
+        burstLayer.appendChild(el);
+        el.addEventListener("animationend", () => el.remove(), { once: true });
+      }
+    }
+
+    function openEnvelope() {
+      if (isOpening) return;
+      isOpening = true;
+      playBgm();
+      spawnEnvelopeEmojis();
+      envelope.classList.add("opening");
+
+      setTimeout(() => {
+        envelopeStage.classList.add("is-hidden");
+        cardStage.classList.add("is-visible");
+        requestAnimationFrame(() => {
+          cardStage.classList.add("is-revealed");
+        });
+        isOpening = false;
+      }, 520);
+    }
+
+    envelope.addEventListener("click", openEnvelope);
+    envelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    closeEnvelopeBtn.addEventListener("click", () => {
+      postcard.classList.remove("is-flipped");
+      cardStage.classList.remove("is-revealed");
+      setTimeout(() => {
+        cardStage.classList.remove("is-visible");
+        envelope.classList.remove("opening");
+        envelopeStage.classList.remove("is-hidden");
+      }, 280);
+    });
+
+    function toggleFlip() {
+      postcard.classList.toggle("is-flipped");
+    }
+
+    postcard.addEventListener("click", toggleFlip);
+    flipBtn.addEventListener("click", toggleFlip);
+
+    photoFrame.addEventListener("click", (e) => {
+      e.stopPropagation();
+      photoIndex = (photoIndex + 1) % photos.length;
+      const nextPhoto = photos[photoIndex];
+
+      cardPhoto.classList.add("is-switching");
+      setTimeout(() => {
+        cardPhoto.src = nextPhoto.src;
+        photoCaption.textContent = `${nextPhoto.caption} • ${photoIndex + 1}/${photos.length}`;
+        cardPhoto.onload = () => cardPhoto.classList.remove("is-switching");
+      }, 160);
+    });
+
+    nextLetterBtn.addEventListener("click", () => {
+      letterIndex = (letterIndex + 1) % letters.length;
+      letterText.textContent = letters[letterIndex];
+      if (!postcard.classList.contains("is-flipped")) {
+        postcard.classList.add("is-flipped");
+      }
+    });
+  </script>
+</body>
+</html>
